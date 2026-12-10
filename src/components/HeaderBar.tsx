@@ -14,7 +14,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select"
 import { LOCALE_LABELS } from "@/i18n/translations"
 import { useI18n } from "@/i18n/useI18n"
@@ -133,23 +132,8 @@ export function HeaderBar({
         )}
       </div>
 
-      {/* Right: Language + Actions */}
+      {/* Right: Actions + Icon-only Language Switcher at far right */}
       <div className="flex items-center gap-2">
-        {/* Language Switcher */}
-        <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
-          <SelectTrigger className="h-8 w-[108px] bg-background/50 text-xs">
-            <Globe className="mr-1.5 h-3.5 w-3.5 text-muted-foreground" />
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {(Object.keys(LOCALE_LABELS) as Locale[]).map((loc) => (
-              <SelectItem key={loc} value={loc}>
-                {LOCALE_LABELS[loc]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
         {hasGif && (
           <>
             <input
@@ -195,6 +179,25 @@ export function HeaderBar({
             </Button>
           </>
         )}
+
+        {/* Icon-only Language Switcher (far right) */}
+        <Select value={locale} onValueChange={(v) => setLocale(v as Locale)}>
+          <SelectTrigger
+            hideChevron
+            title={LOCALE_LABELS[locale]}
+            aria-label={LOCALE_LABELS[locale]}
+            className="h-8 w-8 justify-center border-transparent bg-transparent px-0 text-muted-foreground shadow-none hover:bg-accent hover:text-foreground"
+          >
+            <Globe className="h-4 w-4" />
+          </SelectTrigger>
+          <SelectContent align="end">
+            {(Object.keys(LOCALE_LABELS) as Locale[]).map((loc) => (
+              <SelectItem key={loc} value={loc}>
+                {LOCALE_LABELS[loc]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
     </header>
   )

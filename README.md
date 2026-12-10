@@ -1,5 +1,7 @@
 # Sprite Studio — GIF 转雪碧图工作台
 
+> **在线体验（GitHub Pages）**：https://helisz.github.io/Sprite-Image-Generator/
+
 一个纯前端运行的暗色专业工作台 Web 工具（React + TypeScript + Tailwind CSS + shadcn/ui），用于将上传的 GIF 动图拆分为帧序列、智能/精细去背与阴影处理、像素化风格化、配置单帧尺寸与雪碧图网格排列，并导出无损 PNG 雪碧图及 JSON 帧元数据。所有图像均在本地浏览器内完成处理，无需后端服务器。
 
 ---
@@ -107,3 +109,9 @@ pnpm run build
 # 预览生产构建产物
 pnpm run preview
 ```
+
+## GitHub Pages 自动部署
+
+本项目已内置 GitHub Actions 工作流（`.github/workflows/deploy.yml`）。在 GitHub 仓库中进入 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions** 后，每次推送到 `main` 分支都会自动构建并发布到：
+
+https://helisz.github.io/Sprite-Image-Generator/
